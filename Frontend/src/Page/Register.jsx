@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
 import { Mail, Lock, User } from 'lucide-react';
 import toast from "react-hot-toast";
+import api from '../api/axios';
 const Register = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
@@ -13,7 +13,7 @@ const Register = () => {
  const onSubmit = async (data) => {
   try {
     setLoading(true);
-    const response = await axios.post('http://localhost:3000/api/auth/register', data);
+    const response = await api.post('/auth/register', data);
     localStorage.setItem('resetEmail', data.email); 
     toast.success(response.data.msg);
     navigate('/verify-otp');

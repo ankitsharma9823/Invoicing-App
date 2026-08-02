@@ -2,10 +2,16 @@ const Product = require("../models/product");
 
 const createProduct = async (req, res) => {
   try {
+    console.log("CREATE PRODUCT - USER ID:", req.user);
+    console.log("CREATE PRODUCT - DATA RECEIVED:", req.body);
+    
     const product = await Product.create({ ...req.body, userId: req.user });
-    res.status(200).json({ product });
+    
+    console.log("PRODUCT CREATED:", product);
+    res.status(200).json({ product, msg: "Product created successfully" });
   } catch (error) {
-    res.status(500).json({ msg: "Internal Server Error", error });
+    console.error("CREATE PRODUCT ERROR:", error.message);
+    res.status(500).json({ msg: "Internal Server Error", error: error.message });
   }
 };
 const getProduct = async (req, res) => {

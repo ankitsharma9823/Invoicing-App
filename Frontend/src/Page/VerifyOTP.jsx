@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft, Loader } from 'lucide-react';
 import toast from 'react-hot-toast';
+import api from '../api/axios';
 
 const VerifyOTP = () => {
   const navigate = useNavigate();
@@ -20,7 +20,7 @@ const VerifyOTP = () => {
     }
 
     setLoading(true);
-    const response = await axios.post('http://localhost:3000/api/auth/verify-otp', {
+    const response = await api.post('/auth/verify-otp', {
       email,
       otp: data.otp
     });

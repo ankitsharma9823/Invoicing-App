@@ -16,7 +16,6 @@ const EditClient = () => {
     businessName: ''
   });
 
-  //  Fetch data on component mount
   useEffect(() => {
     const fetchClient = async () => {
       try {
@@ -36,7 +35,6 @@ const EditClient = () => {
     fetchClient();
   }, [id]);
 
-  // 2. Handle update submission
   const handleSubmit = async (e) => {
     e.preventDefault();
     const loadingToast = toast.loading("Updating client...");

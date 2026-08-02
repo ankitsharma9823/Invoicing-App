@@ -10,8 +10,10 @@ const producRoute = require("./routes/product")
 const app = express();
 const connectDB = require("./config/db");
 
+
 app.use(cors({
-  origin: "http://localhost:5173"
+    origin: "*",
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
 }));
 app.use(express.json());
 
@@ -24,7 +26,7 @@ const startServer = async()=>{
     try {
         await connectDB()
         const PORT = process.env.PORT || 5000
-        app.listen(PORT, () => {
+        app.listen(PORT, "0.0.0.0", () => {
         console.log(`Server running on port ${process.env.PORT}`);
         });
     } catch (error) {

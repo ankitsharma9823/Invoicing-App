@@ -34,15 +34,19 @@ const Products = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    console.log("FORM SUBMITTED WITH DATA:", formData);
     const loadingToast = toast.loading("Saving product...");
     try {
-      await api.post("/v1/products", formData);
+      console.log("SENDING TO: /v1/products");
+      const response = await api.post("/v1/products", formData);
+      console.log("PRODUCT CREATED RESPONSE:", response.data);
       toast.success("Product created successfully", { id: loadingToast });
       setShowModal(false);
       setFormData({ name: "", price: "", vat: "", tax: "", description: "", unit: "", category: "", Quantity: "" });
       fetchProducts();
     } catch (err) {
-      toast.error("Failed to save product", { id: loadingToast });
+      console.error("PRODUCT CREATION ERROR:", err.response?.data || err.message);
+      toast.error(err.response?.data?.msg || "Failed to save product", { id: loadingToast });
     }
   };
 

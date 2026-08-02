@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
 import { Mail, Lock, ArrowLeft } from 'lucide-react';
+import api from '../api/axios';
 
 const Login = () => {
   const navigate = useNavigate();
@@ -13,7 +13,7 @@ const Login = () => {
   const onSubmit = async (data) => {
     try {
       setLoading(true);
-      const response = await axios.post('http://localhost:3000/api/auth/login', data);
+      const response = await api.post('/auth/login', data);
       localStorage.setItem('token', response.data.token);
       console.log("jj",response.data)
       navigate('/dashboard');

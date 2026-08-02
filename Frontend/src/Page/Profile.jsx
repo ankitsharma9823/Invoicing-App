@@ -11,7 +11,7 @@ const Profile = () => {
   const [saving, setSaving] = useState(false);
   const navigate = useNavigate();
 
-  const { register, handleSubmit, reset } = useForm({
+  const { register, handleSubmit, reset, formState: { errors } } = useForm({
     defaultValues: { businessName: '', address: '' }
   });
 
@@ -19,10 +19,12 @@ const Profile = () => {
     const fetchProfile = async () => {
       try {
         const res = await api.get('/v1/business');
+        console.log("PROFILE FETCHED:", res.data);
         const { businessName, address, logoUrl } = res.data;
         reset({ businessName, address });
         if (logoUrl) setLogoPreview(logoUrl);
       } catch (err) {
+        console.error("FETCH ERROR:", err.response?.data || err.message);
         toast.error("Failed to load profile");
       }
     };
@@ -56,14 +58,15 @@ const Profile = () => {
         finalLogoUrl = uploadedImage.secure_url;
         finalPublicId = uploadedImage.public_id;
       }
-
       const payload = { ...data, logoUrl: finalLogoUrl, logoPublicId: finalPublicId };
-      await api.patch('/v1/business', payload);
-      
+      console.log("SENDING PAYLOAD:", payload);
+      const image = await api.patch('/v1/business', payload);
+      console.log("Updated profile:", image);
       toast.success("Profile synchronized successfully", { id: loadingToast });
       navigate('/dashboard/setting'); 
     } catch (err) {
-      toast.error("Failed to update brand information", { id: loadingToast });
+      console.error("PROFILE UPDATE ERROR:", err.response?.data || err.message);
+      toast.error(err.response?.data?.msg || "Failed to update brand information", { id: loadingToast });
     } finally {
       setSaving(false);
     }
@@ -73,7 +76,6 @@ const Profile = () => {
     <div className="min-h-screen bg-[#F8F9FB] px-6 md:px-12 py-10 font-['Roboto'] text-slate-900">
       <div className="max-w-4xl mx-auto">
         
-        {/* --- HEADER --- */}
         <div className="mb-10 flex items-center justify-between">
           <div className="flex items-center gap-5">
             <button
@@ -164,6 +166,7 @@ const Profile = () => {
               </button>
               <button
                 type="submit"
+                onClick={() => console.log("SAVE BUTTON CLICKED")}
                 disabled={saving}
                 className="w-full md:w-auto flex items-center justify-center gap-3 px-10 py-3.5 bg-[#6366f1] text-white rounded-xl text-xs font-bold shadow-lg shadow-indigo-200 hover:bg-[#4f46e5] active:scale-[0.98] transition-all disabled:opacity-60 font-['Montserrat'] uppercase tracking-widest"
               >

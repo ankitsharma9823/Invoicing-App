@@ -36,7 +36,7 @@ const deleteClient = async (req, res) => {
 const updateClient = async (req, res) => {
   try {
     const { id } = req.params;
-    const userId = req.user; // From your auth middleware
+    const userId = req.user;
     const updatedClient = await Client.findOneAndUpdate(
       { _id: id, userId: userId },
       { $set: req.body },

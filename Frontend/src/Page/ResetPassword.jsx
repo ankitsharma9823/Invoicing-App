@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
 import { Lock, ArrowLeft, Eye, EyeOff } from 'lucide-react';
 import toast from 'react-hot-toast';
+import api from '../api/axios';
 
 const ResetPassword = () => {
   const navigate = useNavigate();
@@ -26,7 +26,7 @@ const ResetPassword = () => {
       }
 
       setLoading(true);
-      const response = await axios.post('http://localhost:3000/api/auth/reset-password', {
+      const response = await api.post('/auth/reset-password', {
         email,
         resetToken,
         newPassword: data.password
