@@ -104,8 +104,3 @@ This project is licensed under the MIT License — see the accompanying LICENSE 
 Contact
 
 If you have questions or need support, open an issue in the repository or contact the maintainer email found in Backend/.env (if appropriate).
-
-
----
-
-README generated for the Invoicing App. Replace and extend sections as the project evolves.
